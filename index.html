@@ -2,7 +2,7 @@
 <html lang="en" id="top">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3ahWKAMTnRQI1ymEpInUJxw/nh8naMgqeuf8JHUM8iQ=' 'sha256-Uqv+oXmHXz8/5E9cc7CHRpyOICFW0wpjVk3DJeJ+LUE=' 'sha256-szdSD0U+VC2/0vXHozsrg3VLlGKlRHAjV38sJqQzeI8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3ahWKAMTnRQI1ymEpInUJxw/nh8naMgqeuf8JHUM8iQ=' 'sha256-I/nxTmMhga9uK/FRyKBsoWbS6Yh1+Z3FbpGIGhL5OXA=' 'sha256-szdSD0U+VC2/0vXHozsrg3VLlGKlRHAjV38sJqQzeI8=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nic Glazkov</title>
   <meta name="description" content="Nic Glazkov studies computer science at Santa Clara University and builds software on the side: CommuteScout, Switchboard, FiberWatch and more.">
@@ -566,6 +566,18 @@
     .ff:not(.is-live) [aria-hidden="true"] { display: none; }
     @media (max-width: 800px) { .hero.h-film { padding: 72px 0 80px; } .ff { margin-top: 48px; --fh: 150px; } }
 
+    :root { --dither: rgba(26,86,232,.55); --band-line: rgba(8,8,8,.15); --band-line2: rgba(8,8,8,.075); }
+    :root[data-theme="dark"] { --dither: rgba(123,164,255,.5); --band-line: rgba(255,255,255,.16); --band-line2: rgba(255,255,255,.075); }
+    .band { position: relative; overflow: hidden; height: clamp(84px, 11vw, 150px); border-block: 1px solid var(--band-line);
+      background: repeating-linear-gradient(90deg, var(--band-line2) 0 1px, transparent 1px 12px); }
+    .band .mount { position: absolute; inset: 0;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+    .band canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .band.on { background: none; }
+
+    .hero.h-film { padding-bottom: 96px; }
+    .band-gap { margin-bottom: clamp(48px, 7vw, 88px); }
+
   </style>
 </head>
 <body>
@@ -641,6 +653,7 @@
         </div>
       </div>
     </section>
+    <div class="band band-gap" aria-hidden="true"><div class="mount"></div></div>
       <script src="assets/js/gsap.min.js"></script>
       <script>
       (function () {
@@ -681,6 +694,7 @@
           var lean = gsap.utils.clamp(-7, 7, ((dragging ? dragV : v + fling) - BASE) * -0.006);
           skew += (lean - skew) * (1 - Math.exp(-dt * 8));
           setSkew(skew);
+          film.filmV = dragging ? dragV : v + fling;
         });
 
         film.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
@@ -886,6 +900,7 @@
       </div>
     </section>
   </main>
+      <script type="module" src="assets/js/band.js"></script>
 
   <footer class="footer" id="contact">
     <div>
